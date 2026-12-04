@@ -1,1 +1,821 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Curiosity Archive | Student-Led Science Publication</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    h1, h2, h3, .serif { font-family: 'Merriweather', serif; }
+    .fade-in { animation: fadeIn 0.25s ease-in-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased selection:bg-teal-500 selection:text-slate-950">
+
+  <!-- Top Academic Banner -->
+  <div class="border-b border-slate-800/80 bg-slate-900/90 px-4 py-2 text-center text-xs text-slate-400">
+    <span class="font-semibold text-teal-400">ISSUE 01 • 2026</span> — Independent Student-Led Science Communication & Literature Review
+  </div>
+
+  <!-- Navigation -->
+  <nav class="sticky top-0 z-50 border-b border-slate-800 bg-slate-950/95 backdrop-blur">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between px-6 py-4 gap-4">
+      <button onclick="showSection('home')" class="flex items-center gap-2.5 text-left group">
+        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-teal-500/15 border border-teal-500/40 text-teal-400 font-bold serif">C</span>
+        <span class="serif text-lg font-bold tracking-tight text-white group-hover:text-teal-400 transition">The Curiosity Archive</span>
+      </button>
+      <div class="flex flex-wrap items-center gap-5 text-sm font-medium text-slate-300">
+        <button onclick="showSection('home')" class="hover:text-teal-400 transition">Home</button>
+        <button onclick="showSection('articles')" class="hover:text-teal-400 transition">Research Articles (8)</button>
+        <button onclick="showSection('glossary')" class="hover:text-teal-400 transition">Science Glossary</button>
+        <button onclick="showSection('quiz')" class="hover:text-teal-400 transition">Interactive Quiz</button>
+        <button onclick="showSection('about')" class="rounded-lg border border-teal-500/40 bg-teal-500/10 px-3 py-1.5 text-xs font-semibold text-teal-300 hover:bg-teal-500 hover:text-slate-950 transition">
+          Editorial & Contribute
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== HOME SECTION ==================== -->
+  <main id="section-home" class="mx-auto max-w-6xl px-6 py-12 space-y-16 fade-in">
+    <!-- Hero -->
+    <section class="relative overflow-hidden rounded-2xl border border-slate-800 bg-gradient-to-br from-slate-900 via-slate-900 to-teal-950/50 p-8 md:p-14">
+      <div class="max-w-3xl">
+        <span class="inline-block rounded-full border border-teal-500/30 bg-teal-500/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-teal-300">
+          Neuroscience • Astronomy • Biology
+        </span>
+        <h1 class="mt-5 text-3xl font-bold leading-tight text-white md:text-5xl">
+          Where established science meets the unanswered.
+        </h1>
+        <p class="mt-5 text-base leading-relaxed text-slate-300 md:text-lg">
+          Science is not a static collection of memorized facts—it is an active process of questioning evidence and mapping the unknown. We synthesize peer-reviewed discoveries into clear narratives, separating proven consensus from emerging research and open mysteries.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-4">
+          <button onclick="showSection('articles')" class="rounded-lg bg-teal-500 px-6 py-3 text-sm font-semibold text-slate-950 hover:bg-teal-400 transition shadow-lg shadow-teal-500/10">
+            Read All 8 Articles →
+          </button>
+          <button onclick="showSection('quiz')" class="rounded-lg border border-slate-700 bg-slate-900/80 px-6 py-3 text-sm font-semibold text-slate-200 hover:border-teal-400 transition">
+            Take the Reader Quiz
+          </button>
+        </div>
+      </div>
+
+      <!-- Impact Metrics Strip -->
+      <div class="mt-12 grid grid-cols-2 gap-4 border-t border-slate-800/80 pt-8 md:grid-cols-4">
+        <div>
+          <p class="text-2xl font-bold text-white">08</p>
+          <p class="text-xs text-slate-400">Peer-Cited Articles</p>
+        </div>
+        <div>
+          <p class="text-2xl font-bold text-teal-400">03</p>
+          <p class="text-xs text-slate-400">Core Scientific Disciplines</p>
+        </div>
+        <div>
+          <p class="text-2xl font-bold text-white">20+</p>
+          <p class="text-xs text-slate-400">Primary Papers Synthesized</p>
+        </div>
+        <div>
+          <p class="text-2xl font-bold text-indigo-400">16</p>
+          <p class="text-xs text-slate-400">Indexed Glossary Concepts</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Articles Grid -->
+    <section>
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-bold text-white">Featured Investigations</h2>
+          <p class="mt-1 text-sm text-slate-400">Select any investigation below to read the full synthesis, diagrams, and citations.</p>
+        </div>
+        <button onclick="showSection('articles')" class="text-sm font-semibold text-teal-400 hover:underline">View full archive →</button>
+      </div>
+
+      <div id="home-featured-grid" class="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-4"></div>
+    </section>
+
+    <!-- Epistemology / Evidence Framework -->
+    <section class="rounded-2xl border border-slate-800 bg-slate-900/50 p-8 md:p-10">
+      <div class="max-w-2xl">
+        <h2 class="text-2xl font-bold text-white">Our Evidence Classification Standard</h2>
+        <p class="mt-2 text-sm leading-relaxed text-slate-400">
+          To help students and readers evaluate scientific claims critically, every article classifies ideas across three tiers of epistemic certainty:
+        </p>
+      </div>
+      <div class="mt-6 grid gap-5 md:grid-cols-3 text-sm">
+        <div class="rounded-xl border border-emerald-500/25 bg-emerald-500/5 p-5">
+          <span class="font-bold text-emerald-400">🟢 Established Consensus</span>
+          <p class="mt-2 leading-relaxed text-slate-300">Supported by decades of reproducible experiments, direct observation, and broad agreement across the scientific community.</p>
+        </div>
+        <div class="rounded-xl border border-amber-500/25 bg-amber-500/5 p-5">
+          <span class="font-bold text-amber-400">🟡 Emerging Research</span>
+          <p class="mt-2 leading-relaxed text-slate-300">Active peer-reviewed studies, new neuroimaging or observational datasets, and evolving scientific hypotheses.</p>
+        </div>
+        <div class="rounded-xl border border-sky-500/25 bg-sky-500/5 p-5">
+          <span class="font-bold text-sky-400">🔵 Open Mysteries</span>
+          <p class="mt-2 leading-relaxed text-slate-300">Fundamental questions at the frontier of physics, biology, and consciousness that remain unsolved.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== ARTICLES & READER SECTION ==================== -->
+  <section id="section-articles" class="hidden mx-auto max-w-6xl px-6 py-12 fade-in">
+    <div class="grid gap-10 lg:grid-cols-12">
+      <!-- Sidebar Article Index -->
+      <aside class="lg:col-span-4 space-y-5">
+        <div>
+          <h2 class="text-xl font-bold text-white">Archive Index</h2>
+          <p class="mt-1 text-xs text-slate-400">Filter by discipline or select an article</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="filterArticles('All', this)" class="filter-btn rounded-full bg-teal-500 px-3 py-1 text-xs font-semibold text-slate-950">All (8)</button>
+          <button onclick="filterArticles('Neuroscience', this)" class="filter-btn rounded-full bg-slate-800 px-3 py-1 text-xs font-semibold text-slate-300 hover:bg-slate-700">Neuroscience</button>
+          <button onclick="filterArticles('Astronomy', this)" class="filter-btn rounded-full bg-slate-800 px-3 py-1 text-xs font-semibold text-slate-300 hover:bg-slate-700">Astronomy</button>
+          <button onclick="filterArticles('Biology', this)" class="filter-btn rounded-full bg-slate-800 px-3 py-1 text-xs font-semibold text-slate-300 hover:bg-slate-700">Biology</button>
+        </div>
+        <div id="article-sidebar-list" class="space-y-2.5"></div>
+      </aside>
+
+      <!-- Main Article Reader -->
+      <article id="article-reader" class="lg:col-span-8 rounded-2xl border border-slate-800 bg-slate-900/40 p-6 md:p-10 space-y-6 leading-relaxed text-slate-300"></article>
+    </div>
+  </section>
+
+  <!-- ==================== GLOSSARY SECTION ==================== -->
+  <section id="section-glossary" class="hidden mx-auto max-w-5xl px-6 py-12 space-y-8 fade-in">
+    <div class="max-w-2xl">
+      <h1 class="text-3xl font-bold text-white">Science Glossary</h1>
+      <p class="mt-2 text-sm text-slate-400">Search 16 core concepts referenced across our neuroscience, astronomy, and biology articles.</p>
+      <input id="glossary-search" onkeyup="filterGlossary()" type="text" placeholder="Search by term, discipline, or keyword (e.g., pruning, quasar, bryophytes)..."
+        class="mt-5 w-full rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-teal-400 focus:outline-none" />
+    </div>
+    <div id="glossary-list" class="grid gap-4 md:grid-cols-2"></div>
+  </section>
+
+  <!-- ==================== INTERACTIVE QUIZ SECTION ==================== -->
+  <section id="section-quiz" class="hidden mx-auto max-w-3xl px-6 py-12 space-y-8 fade-in">
+    <div>
+      <span class="text-xs font-semibold uppercase tracking-wider text-teal-400">Reader Comprehension Check</span>
+      <h1 class="mt-2 text-3xl font-bold text-white">Test Your Scientific Curiosity</h1>
+      <p class="mt-2 text-sm text-slate-400">Answer 5 questions drawn directly from our published articles to check your understanding.</p>
+    </div>
+
+    <div id="quiz-container" class="space-y-6"></div>
+
+    <div class="flex flex-wrap items-center gap-4 pt-2">
+      <button onclick="gradeQuiz()" class="rounded-lg bg-teal-500 px-6 py-3 text-sm font-semibold text-slate-950 hover:bg-teal-400 transition">
+        Submit & Check Score
+      </button>
+      <p id="quiz-result" class="text-base font-bold text-teal-300"></p>
+    </div>
+  </section>
+
+  <!-- ==================== EDITORIAL & ABOUT SECTION ==================== -->
+  <section id="section-about" class="hidden mx-auto max-w-4xl px-6 py-12 space-y-10 fade-in">
+    <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-8 md:p-10 space-y-6">
+      <span class="text-xs font-semibold uppercase tracking-wider text-teal-400">About the Publication</span>
+      <h1 class="text-3xl font-bold text-white">Mission & Editorial Standards</h1>
+      <p class="leading-relaxed text-slate-300">
+        <strong class="text-white">The Curiosity Archive</strong> is an independent, student-led science communication initiative founded to bridge the gap between technical academic papers and curious readers. Rather than oversimplifying science into clickbait, we emphasize how scientific knowledge is built, tested, and revised.
+      </p>
+
+      <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-6 space-y-3 text-sm">
+        <h2 class="text-base font-bold text-white">Editorial & Fact-Checking Protocol</h2>
+        <ul class="space-y-2 text-slate-300">
+          <li>• <strong class="text-teal-300">Primary Literature First:</strong> Every article synthesizes at least two peer-reviewed papers or institutional datasets (NASA, NIMH, Nature, Royal Botanic Gardens).</li>
+          <li>• <strong class="text-teal-300">Epistemic Transparency:</strong> Claims are explicitly labeled as consensus, emerging evidence, or open questions.</li>
+          <li>• <strong class="text-teal-300">Peer Review:</strong> Drafts undergo student editorial review for clarity, accuracy, and citation integrity before publication.</li>
+        </ul>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-2 pt-2">
+        <div class="rounded-xl border border-slate-800 bg-slate-950/60 p-5">
+          <p class="text-xs uppercase tracking-wider text-slate-500">Founder & Editor-in-Chief</p>
+          <p class="mt-1 text-lg font-bold text-white">[Fatima]</p>
+          <p class="mt-1 text-xs text-slate-400">Editorial Direction, Neuroscience & Astronomy</p>
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-slate-950/60 p-5">
+          <p class="text-xs uppercase tracking-wider text-slate-500">Student Contributors & Peer Reviewers</p>
+          <p class="mt-1 text-lg font-bold text-teal-300">Open to Student Researchers</p>
+          <p class="mt-1 text-xs text-slate-400">High school & undergraduate writers worldwide</p>
+        </div>
+      </div>
+
+      <div class="rounded-xl border border-teal-500/30 bg-teal-500/5 p-6 space-y-4">
+        <h2 class="text-lg font-bold text-white">Submit a Research Pitch or Science Question</h2>
+        <p class="text-sm text-slate-300">
+          Interested in contributing an article, joining as a student peer reviewer, or proposing a scientific mystery for our next issue? We welcome submissions from students worldwide.
+        </p>
+        <a href="https://forms.google.com" target="_blank" rel="noopener noreferrer"
+           class="inline-block rounded-lg bg-teal-500 px-5 py-2.5 text-sm font-semibold text-slate-950 hover:bg-teal-400 transition">
+          Open Contributor Application Form →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 py-10 text-center text-xs text-slate-500">
+    <p class="font-semibold text-slate-400">The Curiosity Archive — Independent Student-Led Science Publication</p>
+    <p class="mt-1">Neuroscience • Astronomy • Biology • Open Scientific Literacy</p>
+  </footer>
+
+  <!-- ==================== DATA & INTERACTIVITY ==================== -->
+  <script>
+    const articles = [
+      {
+        id: 'adolescent-brain',
+        field: 'Neuroscience',
+        readTime: '5 min read',
+        evidence: '🟢 Consensus & 🟡 Emerging Research',
+        title: 'How the Adolescent Brain Develops',
+        subtitle: 'Why synaptic pruning and asynchronous brain maturation reshape risk, emotion, and learning.',
+        question: 'Why do teenagers experience emotions more intensely and evaluate risk differently than adults?',
+        takeaways: [
+          'The adolescent brain is not "incomplete"—it undergoes specialized structural remodeling.',
+          'Synaptic pruning eliminates underused neural connections while myelination accelerates high-traffic circuits.',
+          'Subcortical reward regions mature years earlier than the prefrontal cortex.'
+        ],
+        diagram: `
+          <div class="my-6 rounded-xl border border-slate-800 bg-slate-950 p-5">
+            <p class="mb-3 text-xs font-semibold uppercase tracking-wider text-teal-400">Figure 1: Asynchronous Maturation & Synaptic Remodeling</p>
+            <svg viewBox="0 0 600 180" class="w-full h-auto">
+              <rect x="20" y="25" width="240" height="130" rx="12" fill="#0f172a" stroke="#14b8a6" stroke-width="1.5"/>
+              <text x="140" y="55" fill="#5eead4" font-size="13" font-weight="bold" text-anchor="middle">Subcortical Limbic System</text>
+              <text x="140" y="78" fill="#cbd5e1" font-size="11" text-anchor="middle">(Ventral Striatum & Amygdala)</text>
+              <text x="140" y="108" fill="#94a3b8" font-size="11" text-anchor="middle">• Matures rapidly in early adolescence</text>
+              <text x="140" y="128" fill="#94a3b8" font-size="11" text-anchor="middle">• High reward & social sensitivity</text>
+
+              <line x1="265" y1="90" x2="335" y2="90" stroke="#14b8a6" stroke-width="2" stroke-dasharray="4 4"/>
+              <text x="300" y="78" fill="#14b8a6" font-size="10" text-anchor="middle">Developmental</text>
+              <text x="300" y="108" fill="#14b8a6" font-size="10" text-anchor="middle">Gap</text>
+
+              <rect x="340" y="25" width="240" height="130" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+              <text x="460" y="55" fill="#7dd3fc" font-size="13" font-weight="bold" text-anchor="middle">Prefrontal Cortex (PFC)</text>
+              <text x="460" y="78" fill="#cbd5e1" font-size="11" text-anchor="middle">(Executive Control Network)</text>
+              <text x="460" y="108" fill="#94a3b8" font-size="11" text-anchor="middle">• Matures gradually into mid-20s</text>
+              <text x="460" y="128" fill="#94a3b8" font-size="11" text-anchor="middle">• Impulse control & long-term planning</text>
+            </svg>
+          </div>
+        `,
+        sections: [
+          {
+            heading: 'Rewiring Through Synaptic Pruning',
+            text: 'In childhood, the brain overproduces neural connections—synapses—creating a dense web of potential pathways. During adolescence, the brain shifts from growth to efficiency through synaptic pruning: connections used frequently are strengthened, while unused pathways are dismantled. Simultaneously, myelination wraps active axons in a lipid-rich insulating sheath, boosting electrical signal transmission speeds up to 100-fold.'
+          },
+          {
+            heading: 'The Dual-Systems Imbalance',
+            text: 'Functional MRI studies demonstrate that the ventral striatum and amygdala—core hubs for reward and emotional salience—become hyper-responsive during puberty. Meanwhile, the prefrontal cortex, which governs long-term planning, impulse inhibition, and cost-benefit analysis, matures gradually into the mid-twenties. This developmental gap explains heightened curiosity, rapid social learning, and elevated risk-taking.'
+          }
+        ],
+        unknowns: [
+          'How does chronic exposure to algorithmic social feeds interact with adolescent synaptic pruning?',
+          'Can targeted cognitive training strengthen prefrontal-limbic connectivity during peak remodeling?'
+        ],
+        sources: 'Casey, B. J., Jones, R. M., & Hare, T. A. (2008). The Adolescent Brain. Annals of the New York Academy of Sciences; Steinberg, L. (2010). A dual systems model of adolescent risk-taking. Developmental Psychobiology.'
+      },
+      {
+        id: 'social-reward',
+        field: 'Neuroscience',
+        readTime: '4 min read',
+        evidence: '🟢 Consensus & 🟡 Emerging Research',
+        title: 'The Science of Social Reward',
+        subtitle: 'How dopamine pathways and pain networks evolved to keep humans connected.',
+        question: 'Why does social approval feel as motivating as physical rewards, while rejection feels physically painful?',
+        takeaways: [
+          'Social acceptance triggers dopamine release in the ventral striatum, mirroring primary survival rewards.',
+          'Social exclusion activates the dorsal anterior cingulate cortex (dACC), a region linked to physical pain.',
+          'Evolutionary pressure wired the human brain to treat group belonging as essential for survival.'
+        ],
+        diagram: `
+          <div class="my-6 rounded-xl border border-slate-800 bg-slate-950 p-5">
+            <p class="mb-3 text-xs font-semibold uppercase tracking-wider text-teal-400">Figure 2: Dual Neural Pathways of Social Feedback</p>
+            <svg viewBox="0 0 600 160" class="w-full h-auto">
+              <rect x="20" y="20" width="260" height="120" rx="10" fill="#0f172a" stroke="#10b981" stroke-width="1.5"/>
+              <text x="150" y="48" fill="#34d399" font-size="13" font-weight="bold" text-anchor="middle">Social Acceptance & Praise</text>
+              <text x="150" y="75" fill="#e2e8f0" font-size="11" text-anchor="middle">Mesolimbic Dopamine Pathway</text>
+              <text x="150" y="98" fill="#94a3b8" font-size="11" text-anchor="middle">Activates Ventral Striatum →</text>
+              <text x="150" y="118" fill="#94a3b8" font-size="11" text-anchor="middle">Reinforces cooperative social bonding</text>
+
+              <rect x="320" y="20" width="260" height="120" rx="10" fill="#0f172a" stroke="#f43f5e" stroke-width="1.5"/>
+              <text x="450" y="48" fill="#fb7185" font-size="13" font-weight="bold" text-anchor="middle">Social Exclusion & Rejection</text>
+              <text x="450" y="75" fill="#e2e8f0" font-size="11" text-anchor="middle">dACC & Anterior Insula</text>
+              <text x="450" y="98" fill="#94a3b8" font-size="11" text-anchor="middle">Overlaps with physical pain matrix →</text>
+              <text x="450" y="118" fill="#94a3b8" font-size="11" text-anchor="middle">Signals evolutionary survival threat</text>
+            </svg>
+          </div>
+        `,
+        sections: [
+          {
+            heading: 'Belonging as a Biological Drive',
+            text: 'For early humans, isolation from a social group carried severe survival risks. Consequently, the brain co-opted its primary reward circuitry—centered on the mesolimbic dopamine pathway—to reinforce social connection. Receiving praise, eye contact, or peer validation sparks dopaminergic firing in the ventral striatum, teaching the brain to seek cooperative relationships.'
+          },
+          {
+            heading: 'The Neural Overlap of Rejection and Pain',
+            text: 'In classic neuroimaging experiments using virtual ball-tossing games (Cyberball), participants excluded by peers showed heightened activity in the dorsal anterior cingulate cortex (dACC) and anterior insula—regions also recruited during physical pain. This shared neural alarm system alerts individuals when social bonds are threatened.'
+          }
+        ],
+        unknowns: [
+          'Do variable-ratio social media notifications mimic gambling reinforcement schedules in the striatum?',
+          'Why do individuals vary dramatically in baseline neural sensitivity to peer rejection?'
+        ],
+        sources: 'Eisenberger, N. I., Lieberman, M. D., & Williams, K. D. (2003). Does rejection hurt? An fMRI study of social exclusion. Science; Izuma, K., et al. (2008). Processing of social and monetary rewards in the human striatum. Neuron.'
+      },
+      {
+        id: 'sleep-memory',
+        field: 'Neuroscience',
+        readTime: '5 min read',
+        evidence: '🟢 Consensus & 🟡 Emerging Research',
+        title: 'How Sleep Consolidates Memory',
+        subtitle: 'Inside the nighttime dialogue between the hippocampus and neocortex.',
+        question: 'What is the sleeping brain actually doing while we are unconscious?',
+        takeaways: [
+          'Sleep is an active metabolic and computational state—not passive downtime.',
+          'Slow-wave sleep transfers fragile memories from the hippocampus to long-term neocortical storage.',
+          'The glymphatic system flushes neurotoxic metabolic waste from brain tissue during deep sleep.'
+        ],
+        diagram: `
+          <div class="my-6 rounded-xl border border-slate-800 bg-slate-950 p-5">
+            <p class="mb-3 text-xs font-semibold uppercase tracking-wider text-teal-400">Figure 3: Hippocampal-Neocortical Memory Transfer</p>
+            <svg viewBox="0 0 600 150" class="w-full h-auto">
+              <rect x="20" y="30" width="160" height="90" rx="10" fill="#0f172a" stroke="#14b8a6" stroke-width="1.5"/>
+              <text x="100" y="65" fill="#5eead4" font-size="12" font-weight="bold" text-anchor="middle">Hippocampus</text>
+              <text x="100" y="88" fill="#94a3b8" font-size="10" text-anchor="middle">Short-term buffer</text>
+              <text x="100" y="104" fill="#94a3b8" font-size="10" text-anchor="middle">(Sharp-wave ripples)</text>
+
+              <line x1="185" y1="75" x2="255" y2="75" stroke="#14b8a6" stroke-width="2"/>
+              <polygon points="255,70 265,75 255,80" fill="#14b8a6"/>
+
+              <rect x="270" y="30" width="150" height="90" rx="10" fill="#0f172a" stroke="#818cf8" stroke-width="1.5"/>
+              <text x="345" y="65" fill="#a5b4fc" font-size="12" font-weight="bold" text-anchor="middle">Neocortex</text>
+              <text x="345" y="88" fill="#94a3b8" font-size="10" text-anchor="middle">Long-term storage</text>
+              <text x="345" y="104" fill="#94a3b8" font-size="10" text-anchor="middle">(Sleep spindles)</text>
+
+              <rect x="440" y="30" width="140" height="90" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+              <text x="510" y="65" fill="#7dd3fc" font-size="12" font-weight="bold" text-anchor="middle">Glymphatic Flush</text>
+              <text x="510" y="88" fill="#94a3b8" font-size="10" text-anchor="middle">+60% interstitial space</text>
+              <text x="510" y="104" fill="#94a3b8" font-size="10" text-anchor="middle">Clears beta-amyloid</text>
+            </svg>
+          </div>
+        `,
+        sections: [
+          {
+            heading: 'Replaying the Day at High Speed',
+            text: 'During non-REM slow-wave sleep, neurons in the hippocampus rapidly replay firing sequences recorded during waking experience—often at 10 to 20 times normal speed. Coordinated bursts called sharp-wave ripples synchronize with thalamocortical sleep spindles to transfer fragile memories into permanent cortical networks.'
+          },
+          {
+            heading: 'Cellular Maintenance and Glymphatic Clearance',
+            text: 'Beyond memory, deep sleep triggers a 60% expansion in the interstitial space between brain cells, allowing cerebrospinal fluid to wash away metabolic byproducts such as beta-amyloid. Chronic sleep deprivation impairs both synaptic plasticity and cellular cleanup.'
+          }
+        ],
+        unknowns: [
+          'What exact computational role does REM dreaming play in emotional regulation and creative problem-solving?',
+          'Why did sleep evolve across virtually every animal species despite the vulnerability of unconsciousness?'
+        ],
+        sources: 'Diekelmann, S., & Born, J. (2010). The memory function of sleep. Nature Reviews Neuroscience; Xie, L., et al. (2013). Sleep drives metabolite clearance from the adult brain. Science.'
+      },
+      {
+        id: 'black-holes',
+        field: 'Astronomy',
+        readTime: '6 min read',
+        evidence: '🟢 Consensus & 🔵 Open Mystery',
+        title: 'Black Holes: Where Gravity Changes Everything',
+        subtitle: 'Event horizons, time dilation, and the clash between relativity and quantum theory.',
+        question: 'What happens to space, time, and quantum information inside extreme gravitational fields?',
+        takeaways: [
+          'Black holes form when massive stars collapse beyond a critical density, curving spacetime inward.',
+          'At the event horizon, escape velocity equals the speed of light.',
+          'Gravitational time dilation causes clocks near a black hole to tick slower relative to distant observers.'
+        ],
+        diagram: `
+          <div class="my-6 rounded-xl border border-slate-800 bg-slate-950 p-5">
+            <p class="mb-3 text-xs font-semibold uppercase tracking-wider text-indigo-400">Figure 4: Anatomy of a Relativistic Black Hole</p>
+            <svg viewBox="0 0 600 170" class="w-full h-auto">
+              <ellipse cx="220" cy="85" rx="150" ry="28" fill="none" stroke="#f59e0b" stroke-width="3" opacity="0.8"/>
+              <ellipse cx="220" cy="85" rx="115" ry="20" fill="none" stroke="#fbbf24" stroke-width="2"/>
+              <circle cx="220" cy="85" r="42" fill="#020617" stroke="#818cf8" stroke-width="2" stroke-dasharray="4 3"/>
+              <circle cx="220" cy="85" r="3" fill="#ffffff"/>
+              <text x="410" y="55" fill="#fbbf24" font-size="11" font-weight="bold">Accretion Disk</text>
+              <text x="410" y="70" fill="#94a3b8" font-size="10">Superheated plasma orbiting near c</text>
+              <text x="410" y="98" fill="#a5b4fc" font-size="11" font-weight="bold">Event Horizon (Schwarzschild Radius)</text>
+              <text x="410" y="113" fill="#94a3b8" font-size="10">Point of no return; v_escape = c</text>
+              <text x="410" y="140" fill="#e2e8f0" font-size="11" font-weight="bold">Singularity</text>
+              <text x="410" y="155" fill="#94a3b8" font-size="10">Breakdown of classical General Relativity</text>
+            </svg>
+          </div>
+        `,
+        sections: [
+          {
+            heading: 'Curving Spacetime to the Limit',
+            text: 'Einstein’s General Theory of Relativity describes gravity not as an invisible force, but as the curvature of four-dimensional spacetime caused by mass and energy. When a massive star exhausts its nuclear fuel and collapses past its Schwarzschild radius, spacetime curves so steeply that every future path points toward the center.'
+          },
+          {
+            heading: 'Gravitational Time Dilation',
+            text: 'Because time and space are woven together, extreme curvature stretches time itself. To a distant observer watching a probe fall toward an event horizon, the probe appears to slow down asymptotically while its emitted light stretches into lower-energy red wavelengths—a phenomenon confirmed by observations near our galaxy’s supermassive black hole, Sagittarius A*.'
+          }
+        ],
+        unknowns: [
+          'The Black Hole Information Paradox: Does quantum information survive evaporation via Hawking radiation?',
+          'What replaces the mathematical infinity of a singularity in a unified theory of quantum gravity?'
+        ],
+        sources: 'Event Horizon Telescope Collaboration (2019). First M87 Event Horizon Telescope Results. Astrophysical Journal Letters; Hawking, S. W. (1975). Particle creation by black holes. Communications in Mathematical Physics.'
+      },
+      {
+        id: 'exoplanets',
+        field: 'Astronomy',
+        readTime: '5 min read',
+        evidence: '🟢 Consensus & 🟡 Emerging Research',
+        title: 'How Astronomers Find Worlds Around Distant Stars',
+        subtitle: 'Transit photometry, radial velocity, and decoding exoplanet atmospheres with JWST.',
+        question: 'How can telescopes detect planets trillions of miles away that are drowned out by starlight?',
+        takeaways: [
+          'Over 5,700 exoplanets have been confirmed, proving planetary systems are the cosmic norm.',
+          'The transit method measures tiny dips in starlight when a planet crosses its host star.',
+          'Transmission spectroscopy reveals atmospheric molecules like water vapor, methane, and carbon dioxide.'
+        ],
+        diagram: `
+          <div class="my-6 rounded-xl border border-slate-800 bg-slate-950 p-5">
+            <p class="mb-3 text-xs font-semibold uppercase tracking-wider text-indigo-400">Figure 5: Transit Photometry Light Curve</p>
+            <svg viewBox="0 0 600 160" class="w-full h-auto">
+              <circle cx="130" cy="65" r="36" fill="#fbbf24"/>
+              <circle cx="130" cy="65" r="9" fill="#0f172a"/>
+              <text x="130" y="122" fill="#94a3b8" font-size="10" text-anchor="middle">Planet transits host star</text>
+
+              <polyline points="260,45 340,45 365,105 465,105 490,45 570,45" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+              <text x="415" y="32" fill="#e2e8f0" font-size="11" font-weight="bold" text-anchor="middle">Measured Star Brightness</text>
+              <text x="415" y="128" fill="#7dd3fc" font-size="10" text-anchor="middle">Dip depth reveals planet radius</text>
+            </svg>
+          </div>
+        `,
+        sections: [
+          {
+            heading: 'Shadows and Stellar Wobbles',
+            text: 'Direct imaging of exoplanets is extraordinarily difficult because host stars outshine their planets by a factor of a billion. Instead, astronomers rely on indirect precision: the transit method detects periodic dimming as a planet passes in front of its star, while radial velocity measures the subtle gravitational wobble a planet induces in its star’s spectrum.'
+          },
+          {
+            heading: 'Reading Alien Atmospheres',
+            text: 'During a transit, a tiny fraction of starlight filters through the exoplanet’s atmosphere before reaching telescopes like the James Webb Space Telescope (JWST). Different gases absorb specific wavelengths of infrared light, leaving a chemical barcode that can reveal clouds, winds, and potential biosignature gases.'
+          }
+        ],
+        unknowns: [
+          'Can rocky planets orbiting active red dwarf stars retain stable atmospheres and liquid water?',
+          'Which combination of atmospheric gases would provide unambiguous evidence of extraterrestrial life?'
+        ],
+        sources: 'NASA Exoplanet Archive; JWST Transiting Exoplanet Community Early Release Science Team (2023). Nature.'
+      },
+      {
+        id: 'dark-matter',
+        field: 'Astronomy',
+        readTime: '5 min read',
+        evidence: '🟢 Consensus & 🔵 Open Mystery',
+        title: 'Dark Matter: The Invisible Scaffolding of the Cosmos',
+        subtitle: 'Why galaxies spin too fast to hold together without unseen mass.',
+        question: 'What makes up 85% of all matter in the universe if it neither emits nor absorbs light?',
+        takeaways: [
+          'Ordinary atoms account for only ~15% of total cosmic matter; the remaining ~85% is dark matter.',
+          'Galaxy rotation curves and gravitational lensing provide independent proof of unseen mass.',
+          'Despite decades of underground experiments, the exact dark matter particle remains undiscovered.'
+        ],
+        diagram: `
+          <div class="my-6 rounded-xl border border-slate-800 bg-slate-950 p-5">
+            <p class="mb-3 text-xs font-semibold uppercase tracking-wider text-indigo-400">Figure 6: Cosmic Matter Budget & Galaxy Rotation</p>
+            <svg viewBox="0 0 600 155" class="w-full h-auto">
+              <rect x="30" y="35" width="80" height="32" rx="4" fill="#38bdf8"/>
+              <rect x="114" y="35" width="456" height="32" rx="4" fill="#6366f1"/>
+              <text x="70" y="85" fill="#7dd3fc" font-size="11" font-weight="bold" text-anchor="middle">~15% Atoms</text>
+              <text x="342" y="85" fill="#a5b4fc" font-size="11" font-weight="bold" text-anchor="middle">~85% Non-Baryonic Dark Matter</text>
+              <text x="300" y="120" fill="#94a3b8" font-size="11" text-anchor="middle">Outer stars orbit at flat velocities—requiring massive unseen dark matter halos</text>
+            </svg>
+          </div>
+        `,
+        sections: [
+          {
+            heading: 'The Evidence for Unseen Mass',
+            text: 'In the 1970s, astronomer Vera Rubin measured the orbital speeds of stars in spiral galaxies and discovered that outer stars orbit just as fast as inner stars. According to Newtonian gravity, visible stars and gas lack enough mass to prevent outer stars from flying off into space—pointing to vast, invisible halos of dark matter surrounding galaxies.'
+          },
+          {
+            heading: 'Cosmic Web and Gravitational Lensing',
+            text: 'Gravitational lensing—the bending of background galaxy light by foreground galaxy clusters—maps dark matter directly. Observations like the Bullet Cluster show that during galaxy collisions, dark matter passes right through without slowing down, separating from hot ordinary gas.'
+          }
+        ],
+        unknowns: [
+          'Is dark matter composed of Weakly Interacting Massive Particles (WIMPs), ultralight axions, or primordial black holes?',
+          'Could modifications to gravity at ultra-low accelerations explain any part of galactic dynamics?'
+        ],
+        sources: 'Rubin, V. C., & Ford, W. K. (1970). Rotation of the Andromeda Nebula. Astrophysical Journal; Clowe, D., et al. (2006). A direct empirical proof of the existence of dark matter. Astrophysical Journal Letters.'
+      },
+      {
+        id: 'bryophytes',
+        field: 'Biology',
+        readTime: '5 min read',
+        evidence: '🟢 Consensus & 🟡 Emerging Research',
+        title: 'The Hidden World of Bryophytes',
+        subtitle: 'How ancient rootless plants colonized Earth and regulate global carbon.',
+        question: 'How do mosses and liverworts thrive in extreme environments without roots, seeds, or vascular veins?',
+        takeaways: [
+          'Bryophytes (mosses, liverworts, hornworts) represent the earliest diverging lineage of living land plants.',
+          'Without xylem or phloem, they absorb water and nutrients directly across single-cell-thick leaves.',
+          'Northern peatlands dominated by Sphagnum moss store more carbon than all tropical rainforests combined.'
+        ],
+        diagram: `
+          <div class="my-6 rounded-xl border border-slate-800 bg-slate-950 p-5">
+            <p class="mb-3 text-xs font-semibold uppercase tracking-wider text-emerald-400">Figure 7: Non-Vascular Absorption vs. Vascular Transport</p>
+            <svg viewBox="0 0 600 155" class="w-full h-auto">
+              <rect x="25" y="20" width="255" height="115" rx="10" fill="#0f172a" stroke="#10b981" stroke-width="1.5"/>
+              <text x="152" y="48" fill="#34d399" font-size="12" font-weight="bold" text-anchor="middle">Bryophytes (Non-Vascular)</text>
+              <text x="152" y="74" fill="#cbd5e1" font-size="11" text-anchor="middle">• Direct surface water absorption</text>
+              <text x="152" y="95" fill="#cbd5e1" font-size="11" text-anchor="middle">• Rhizoids anchor (no water uptake)</text>
+              <text x="152" y="116" fill="#cbd5e1" font-size="11" text-anchor="middle">• Poikilohydric desiccation tolerance</text>
+
+              <rect x="320" y="20" width="255" height="115" rx="10" fill="#0f172a" stroke="#64748b" stroke-width="1.5"/>
+              <text x="447" y="48" fill="#e2e8f0" font-size="12" font-weight="bold" text-anchor="middle">Tracheophytes (Vascular Plants)</text>
+              <text x="447" y="74" fill="#94a3b8" font-size="11" text-anchor="middle">• Internal xylem & phloem plumbing</text>
+              <text x="447" y="95" fill="#94a3b8" font-size="11" text-anchor="middle">• True roots extract deep soil water</text>
+              <text x="447" y="116" fill="#94a3b8" font-size="11" text-anchor="middle">• Waxy cuticle & stomata regulation</text>
+            </svg>
+          </div>
+        `,
+        sections: [
+          {
+            heading: 'Pioneers of Terrestrial Life',
+            text: 'Over 450 million years ago, ancestral bryophytes helped transform Earth’s barren continents into living soils. Lacking lignified vascular tubes (xylem and phloem), they remain compact and absorb rainwater, fog, and dissolved minerals directly through their leaf surfaces, using thread-like rhizoids purely for anchoring.'
+          },
+          {
+            heading: 'Poikilohydry and Global Carbon Storage',
+            text: 'Instead of resisting drought, many bryophytes practice poikilohydry: when moisture vanishes, they safely shut down cellular metabolism and enter suspended animation, resuming photosynthesis within minutes of rehydration. In boreal peatlands, Sphagnum mosses acidify surrounding water, slowing decomposition and locking away over 500 gigatons of carbon.'
+          }
+        ],
+        unknowns: [
+          'How will Arctic warming affect the balance between carbon sequestration and methane release in peatlands?',
+          'Can desiccation-tolerance genes from desert mosses be engineered to improve drought resilience in food crops?'
+        ],
+        sources: 'Shaw, A. J., Szövényi, P., & Shaw, B. (2011). Bryophyte diversity and evolution. American Journal of Botany; Royal Botanic Gardens, Kew.'
+      },
+      {
+        id: 'crispr-gene-editing',
+        field: 'Biology',
+        readTime: '6 min read',
+        evidence: '🟢 Consensus & 🟡 Emerging Research',
+        title: 'CRISPR-Cas9: Rewriting the Code of Life',
+        subtitle: 'How a bacterial immune defense became precision molecular scissors.',
+        question: 'How does CRISPR locate and edit a single three-billion-letter sequence inside living DNA?',
+        takeaways: [
+          'CRISPR originated as an adaptive immune system bacteria use to slice invading viral DNA.',
+          'A programmable guide RNA directs the Cas9 enzyme to an exact target sequence in the genome.',
+          'Next-generation base and prime editors modify single DNA letters without cutting both strands.'
+        ],
+        diagram: `
+          <div class="my-6 rounded-xl border border-slate-800 bg-slate-950 p-5">
+            <p class="mb-3 text-xs font-semibold uppercase tracking-wider text-emerald-400">Figure 8: Programmable RNA-Guided Genome Targeting</p>
+            <svg viewBox="0 0 600 150" class="w-full h-auto">
+              <line x1="40" y1="60" x2="560" y2="60" stroke="#475569" stroke-width="4"/>
+              <line x1="40" y1="95" x2="560" y2="95" stroke="#475569" stroke-width="4"/>
+              <rect x="210" y="35" width="180" height="85" rx="14" fill="#064e3b" fill-opacity="0.55" stroke="#10b981" stroke-width="2"/>
+              <text x="300" y="62" fill="#6ee7b7" font-size="12" font-weight="bold" text-anchor="middle">Cas9 + Guide RNA</text>
+              <text x="300" y="83" fill="#e2e8f0" font-size="10" text-anchor="middle">Matches 20-nt target sequence</text>
+              <text x="300" y="102" fill="#34d399" font-size="10" text-anchor="middle">Precision edit at PAM site</text>
+            </svg>
+          </div>
+        `,
+        sections: [
+          {
+            heading: 'From Bacterial Defense to Biotechnology',
+            text: 'Bacteria routinely battle viruses called bacteriophages. To remember past attackers, bacteria store snippets of viral DNA inside repetitive genomic arrays called CRISPR. When paired with a guide RNA, the Cas9 endonuclease scans DNA like a molecular search engine and creates a double-strand break at any matching 20-nucleotide sequence.'
+          },
+          {
+            heading: 'Base Editing and Clinical Breakthroughs',
+            text: 'The first approved CRISPR therapies now treat sickle cell disease by reactivating fetal hemoglobin. Meanwhile, newer tools—base editors and prime editors—chemically convert single DNA bases (such as C to T) without severing both strands of the double helix, dramatically reducing unintended mutations.'
+          }
+        ],
+        unknowns: [
+          'How can lipid nanoparticles or viral vectors deliver CRISPR safely to hard-to-reach tissues like the brain?',
+          'How do we ensure equitable global access to million-dollar gene therapies?'
+        ],
+        sources: 'Jinek, M., et al. (2012). A programmable dual-RNA-guided DNA endonuclease in adaptive bacterial immunity. Science; Anzalone, A. V., et al. (2019). Search-and-replace genome editing without double-strand breaks. Nature.'
+      }
+    ];
+
+    const glossaryTerms = [
+      { term: 'Anterior Cingulate Cortex (dACC)', field: 'Neuroscience', def: 'A brain region involved in conflict monitoring, emotion regulation, and processing social rejection.' },
+      { term: 'Base Editing', field: 'Biology', def: 'A precision CRISPR technique that chemically converts one DNA letter into another without cutting both strands.' },
+      { term: 'Bryophytes', field: 'Biology', def: 'Non-vascular land plants—mosses, liverworts, and hornworts—that absorb water directly across leaf surfaces.' },
+      { term: 'Dark Matter', field: 'Astronomy', def: 'Non-luminous matter making up ~85% of cosmic mass, detected via gravitational lensing and galaxy rotation.' },
+      { term: 'Dopamine', field: 'Neuroscience', def: 'A neurotransmitter signaling reward prediction error, motivation, and reinforcement learning.' },
+      { term: 'Event Horizon', field: 'Astronomy', def: 'The boundary around a black hole beyond which escape velocity exceeds the speed of light.' },
+      { term: 'Glymphatic System', field: 'Neuroscience', def: 'A waste-clearance pathway in the central nervous system that flushes metabolic toxins during deep sleep.' },
+      { term: 'Gravitational Time Dilation', field: 'Astronomy', def: 'The slowing of time in stronger gravitational fields, predicted by Einstein’s General Relativity.' },
+      { term: 'Hawking Radiation', field: 'Astronomy', def: 'Theoretical thermal radiation emitted near a black hole’s event horizon due to quantum effects.' },
+      { term: 'Hippocampus', field: 'Neuroscience', def: 'A seahorse-shaped brain structure essential for forming new declarative memories and spatial navigation.' },
+      { term: 'Myelination', field: 'Neuroscience', def: 'The wrapping of nerve axons in a fatty myelin sheath to dramatically accelerate electrical signaling.' },
+      { term: 'Poikilohydry', field: 'Biology', def: 'The ability to survive complete cellular dehydration in a dormant state and resume metabolism upon rehydration.' },
+      { term: 'Prefrontal Cortex', field: 'Neuroscience', def: 'The anterior frontal lobe region governing executive function, planning, and impulse inhibition.' },
+      { term: 'Schwarzschild Radius', field: 'Astronomy', def: 'The critical radius to which a given mass must be compressed to form a non-rotating black hole.' },
+      { term: 'Synaptic Pruning', field: 'Neuroscience', def: 'The targeted elimination of underused neural synapses during adolescence to optimize brain circuitry.' },
+      { term: 'Transit Photometry', field: 'Astronomy', def: 'Detecting exoplanets by measuring periodic dips in a star’s brightness as a planet passes in front of it.' }
+    ];
+
+    const quizQuestions = [
+      {
+        q: '1. Why does the adolescent brain eliminate connections through synaptic pruning?',
+        options: [
+          'Because the brain begins losing cognitive capacity after age 12',
+          'To remove underused pathways and make frequently used circuits faster and more efficient',
+          'To stop the prefrontal cortex from growing too large'
+        ],
+        answer: 1
+      },
+      {
+        q: '2. Which brain region shows heightened activity during both physical pain and social rejection?',
+        options: [
+          'Dorsal anterior cingulate cortex (dACC)',
+          'Primary visual cortex',
+          'Cerebellum'
+        ],
+        answer: 0
+      },
+      {
+        q: '3. What happens to time for a distant observer watching an object approach a black hole’s event horizon?',
+        options: [
+          'Time appears to speed up infinitely',
+          'Time appears to slow down due to gravitational time dilation',
+          'Time remains completely unaffected by gravity'
+        ],
+        answer: 1
+      },
+      {
+        q: '4. How do bryophytes (mosses and liverworts) absorb water without true roots or vascular veins?',
+        options: [
+          'Directly across their single-cell-thick leaf surfaces',
+          'Through underground xylem tubers',
+          'By parasitizing nearby flowering trees'
+        ],
+        answer: 0
+      },
+      {
+        q: '5. What advantage does CRISPR base editing have over traditional Cas9 cutting?',
+        options: [
+          'It works without needing any guide RNA',
+          'It chemically converts a single DNA letter without breaking both strands of the double helix',
+          'It only works in bacterial cells'
+        ],
+        answer: 1
+      }
+    ];
+
+    function showSection(name) {
+      ['home', 'articles', 'glossary', 'quiz', 'about'].forEach(sec => {
+        document.getElementById('section-' + sec).classList.add('hidden');
+      });
+      document.getElementById('section-' + name).classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderHomeCards() {
+      const grid = document.getElementById('home-featured-grid');
+      grid.innerHTML = articles.map(a => `
+        <div onclick="openArticle('${a.id}')" class="cursor-pointer rounded-xl border border-slate-800 bg-slate-900/60 p-6 hover:border-teal-400/60 hover:bg-slate-900 transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between text-xs font-semibold text-teal-400">
+              <span>${a.field}</span>
+              <span class="text-slate-500">${a.readTime}</span>
+            </div>
+            <h3 class="mt-3 text-lg font-bold text-white leading-snug">${a.title}</h3>
+            <p class="mt-2 text-xs leading-relaxed text-slate-400">${a.subtitle}</p>
+          </div>
+          <p class="mt-5 text-xs font-semibold text-teal-300">Read Synthesis →</p>
+        </div>
+      `).join('');
+    }
+
+    function renderSidebar(filter = 'All') {
+      const list = document.getElementById('article-sidebar-list');
+      const filtered = filter === 'All' ? articles : articles.filter(a => a.field === filter);
+      list.innerHTML = filtered.map(a => `
+        <button onclick="openArticle('${a.id}')" class="w-full text-left rounded-xl border border-slate-800 bg-slate-900/50 p-4 hover:border-teal-400/50 hover:bg-slate-900 transition">
+          <p class="text-xs font-semibold text-teal-400">${a.field} • ${a.readTime}</p>
+          <p class="mt-1 text-sm font-bold text-white">${a.title}</p>
+        </button>
+      `).join('');
+    }
+
+    function filterArticles(field, btnElement) {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.className = 'filter-btn rounded-full bg-slate-800 px-3 py-1 text-xs font-semibold text-slate-300 hover:bg-slate-700';
+      });
+      if (btnElement) {
+        btnElement.className = 'filter-btn rounded-full bg-teal-500 px-3 py-1 text-xs font-semibold text-slate-950';
+      }
+      renderSidebar(field);
+    }
+
+    function openArticle(id) {
+      showSection('articles');
+      const a = articles.find(item => item.id === id) || articles[0];
+      document.getElementById('article-reader').innerHTML = `
+        <div class="border-b border-slate-800 pb-6">
+          <div class="flex flex-wrap items-center gap-3 text-xs font-semibold">
+            <span class="rounded-full bg-teal-500/15 px-3 py-1 text-teal-300">${a.field}</span>
+            <span class="text-slate-400">${a.readTime}</span>
+            <span class="text-slate-400">• ${a.evidence}</span>
+          </div>
+          <h1 class="mt-4 text-2xl md:text-4xl font-bold text-white leading-tight">${a.title}</h1>
+          <p class="mt-3 text-base text-slate-400">${a.subtitle}</p>
+          <div class="mt-5 rounded-xl border border-teal-500/25 bg-teal-500/5 p-4 text-sm text-teal-200">
+            <strong>Central Inquiry:</strong> ${a.question}
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-5 space-y-2">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-white">Key Scientific Takeaways</h3>
+          <ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-300">
+            ${a.takeaways.map(t => `<li>${t}</li>`).join('')}
+          </ul>
+        </div>
+
+        ${a.diagram}
+
+        <div class="space-y-6">
+          ${a.sections.map(sec => `
+            <div>
+              <h2 class="text-xl font-bold text-white mb-2">${sec.heading}</h2>
+              <p class="text-slate-300 leading-relaxed">${sec.text}</p>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="rounded-xl border border-sky-500/25 bg-sky-500/5 p-5 space-y-2">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-sky-300">🔵 Open Questions at the Frontier</h3>
+          <ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-300">
+            ${a.unknowns.map(u => `<li>${u}</li>`).join('')}
+          </ul>
+        </div>
+
+        <div class="border-t border-slate-800 pt-4 text-xs text-slate-400">
+          <strong class="text-slate-300">Primary Literature & Citations:</strong> ${a.sources}
+        </div>
+      `;
+    }
+
+    function renderGlossary(filter = '') {
+      const list = document.getElementById('glossary-list');
+      const filtered = glossaryTerms.filter(item =>
+        item.term.toLowerCase().includes(filter.toLowerCase()) ||
+        item.def.toLowerCase().includes(filter.toLowerCase()) ||
+        item.field.toLowerCase().includes(filter.toLowerCase())
+      );
+      list.innerHTML = filtered.map(item => `
+        <div class="rounded-xl border border-slate-800 bg-slate-900/50 p-5">
+          <span class="text-xs font-semibold text-teal-400">${item.field}</span>
+          <h3 class="mt-1 text-base font-bold text-white">${item.term}</h3>
+          <p class="mt-2 text-xs leading-relaxed text-slate-300">${item.def}</p>
+        </div>
+      `).join('');
+    }
+
+    function filterGlossary() {
+      renderGlossary(document.getElementById('glossary-search').value);
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      container.innerHTML = quizQuestions.map((item, idx) => `
+        <div class="rounded-xl border border-slate-800 bg-slate-900/50 p-6 space-y-3">
+          <p class="font-bold text-white text-sm">${item.q}</p>
+          <div class="space-y-2">
+            ${item.options.map((opt, optIdx) => `
+              <label class="flex items-center gap-3 rounded-lg border border-slate-800 bg-slate-950/60 px-4 py-2.5 text-xs text-slate-300 cursor-pointer hover:border-teal-500/40">
+                <input type="radio" name="q${idx}" value="${optIdx}" class="accent-teal-500" />
+                <span>${opt}</span>
+              </label>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function gradeQuiz() {
+      let score = 0;
+      quizQuestions.forEach((item, idx) => {
+        const selected = document.querySelector(`input[name="q${idx}"]:checked`);
+        if (selected && parseInt(selected.value) === item.answer) score++;
+      });
+      document.getElementById('quiz-result').textContent = `You scored ${score} / ${quizQuestions.length}!`;
+    }
+
+    // Initialize
+    renderHomeCards();
+    renderSidebar();
+    openArticle('adolescent-brain');
+    showSection('home');
+    renderGlossary();
+    renderQuiz();
+  </script>
+</body>
+</html>
